@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My Account · Market Hub{% endblock %}
+
+{% block content %}
+  <div class="p-4 mb-4 rounded-4 text-white" style="background: linear-gradient(135deg, rgba(25,135,84,0.22), rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.10);">
+    <h2 class="mb-1">My account</h2>
+    <div class="mh-muted">Manage your Market Hub buyer session.</div>
+  </div>
+
+  <div class="card mh-card shadow-sm border-0">
+    <div class="card-body">
+      <div><span class="text-muted">Username:</span> <span class="fw-semibold">{{ user.username }}</span></div>
+      <div><span class="text-muted">Email:</span> <span class="fw-semibold">{{ user.email|default:"-" }}</span></div>
+      <div class="mt-3">
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'buyer_logout' %}">Logout</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

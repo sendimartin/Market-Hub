@@ -1,0 +1,51 @@
+from django.urls import path
+
+from .views import (
+    AdminApproveProductView,
+    AdminDashboardView,
+    AdminLoginView,
+    AdminLogoutView,
+    AdminRejectProductView,
+    BuyerAccountView,
+    BuyerBuyView,
+    BuyerLoginView,
+    BuyerProductDetailView,
+    BuyerProductListView,
+    BuyerLogoutView,
+    BuyerOrdersView,
+    BuyerInquiryCreateView,
+    BuyerRegisterView,
+    SellerDashboardView,
+    SellerLoginView,
+    SellerLogoutView,
+    SellerInquiriesView,
+    SellerOrdersView,
+    SellerProductCreateView,
+    SellerRegisterView,
+)
+
+urlpatterns = [
+    path("", BuyerProductListView.as_view(), name="home"),
+    path("products/<int:pk>/", BuyerProductDetailView.as_view(), name="product_detail"),
+    path("buyer/register/", BuyerRegisterView.as_view(), name="buyer_register"),
+    path("buyer/login/", BuyerLoginView.as_view(), name="buyer_login"),
+    path("buyer/logout/", BuyerLogoutView.as_view(), name="buyer_logout"),
+    path("buyer/account/", BuyerAccountView.as_view(), name="buyer_account"),
+    path("buyer/orders/", BuyerOrdersView.as_view(), name="buyer_orders"),
+    path("products/<int:pk>/buy/", BuyerBuyView.as_view(), name="buyer_buy"),
+    path("products/<int:pk>/inquiry/", BuyerInquiryCreateView.as_view(), name="buyer_inquiry"),
+    path("seller/register/", SellerRegisterView.as_view(), name="seller_register"),
+    path("seller/login/", SellerLoginView.as_view(), name="seller_login"),
+    path("seller/logout/", SellerLogoutView.as_view(), name="seller_logout"),
+    path("seller/", SellerDashboardView.as_view(), name="seller_dashboard"),
+    path("seller/products/new/", SellerProductCreateView.as_view(), name="seller_product_create"),
+    path("seller/orders/", SellerOrdersView.as_view(), name="seller_orders"),
+    path("seller/inquiries/", SellerInquiriesView.as_view(), name="seller_inquiries"),
+
+    # Market Hub administration (moderation)
+    path("adminhub/login/", AdminLoginView.as_view(), name="adminhub_login"),
+    path("adminhub/logout/", AdminLogoutView.as_view(), name="adminhub_logout"),
+    path("adminhub/", AdminDashboardView.as_view(), name="adminhub_dashboard"),
+    path("adminhub/products/<int:pk>/approve/", AdminApproveProductView.as_view(), name="adminhub_approve"),
+    path("adminhub/products/<int:pk>/reject/", AdminRejectProductView.as_view(), name="adminhub_reject"),
+]

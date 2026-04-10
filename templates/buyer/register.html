@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Join Market Hub{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6">
+      <h2 class="mb-3 text-white">Create a buyer account</h2>
+      <form method="post" class="card card-body mh-card shadow-sm border-0">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          {{ form.username }}
+          <div class="text-danger small">{{ form.username.errors }}</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          {{ form.email }}
+          <div class="text-danger small">{{ form.email.errors }}</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          {{ form.password1 }}
+          <div class="text-danger small">{{ form.password1.errors }}</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Confirm password</label>
+          {{ form.password2 }}
+          <div class="text-danger small">{{ form.password2.errors }}</div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Join</button>
+        <div class="mt-3 small">
+          Already have an account? <a href="{% url 'buyer_login' %}">Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+

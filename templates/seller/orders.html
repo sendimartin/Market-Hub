@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Orders · Seller{% endblock %}
+
+{% block content %}
+  <div class="p-4 mb-4 rounded-4 text-white" style="background: linear-gradient(135deg, rgba(255,193,7,0.20), rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.10);">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <h2 class="mb-1">Orders</h2>
+        <div class="mh-muted">Orders placed for your products.</div>
+      </div>
+      <a class="btn btn-outline-light" href="{% url 'seller_dashboard' %}">Back to dashboard</a>
+    </div>
+  </div>
+
+  {% if orders %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mh-card shadow-sm">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Product</th>
+            <th>Buyer</th>
+            <th>Qty</th>
+            <th>Total</th>
+            <th>Ship to</th>
+            <th>Placed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in orders %}
+            <tr>
+              <td class="text-muted">#{{ o.id }}</td>
+              <td class="fw-semibold">{{ o.product.name }}</td>
+              <td>{{ o.buyer.username }}</td>
+              <td>{{ o.quantity }}</td>
+              <td>${{ o.total_price }}</td>
+              <td class="small">
+                <div class="fw-semibold">{{ o.shipping_name }}</div>
+                <div class="text-muted">{{ o.shipping_phone }}</div>
+                <div class="text-muted">{{ o.shipping_address }}</div>
+              </td>
+              <td class="text-muted small">{{ o.created_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mh-card shadow-sm border-0">No orders yet.</div>
+  {% endif %}
+{% endblock %}
+

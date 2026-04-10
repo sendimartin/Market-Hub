@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Admin Moderation · Market Hub{% endblock %}
+
+{% block content %}
+  <div class="p-4 mb-4 rounded-4 text-white" style="background: linear-gradient(135deg, rgba(13,202,240,0.22), rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.10);">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div>
+        <h2 class="mb-1">Administration</h2>
+        <div class="mh-muted">Approve or reject products before they appear on Market Hub.</div>
+      </div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-light" href="{% url 'adminhub_logout' %}">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  {% if pending_products %}
+    <div class="row g-3">
+      {% for p in pending_products %}
+        <div class="col-12 col-lg-6">
+          <div class="card mh-card shadow-sm border-0">
+            {% with img=p.images.all|first %}
+              {% if img %}
+                <img src="{{ img.image.url }}" class="card-img-top" style="height: 260px; object-fit: cover;" />
+              {% endif %}
+            {% endwith %}
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <h5 class="card-title mb-1">{{ p.name }}</h5>
+                  <div class="text-muted small">Seller: {{ p.seller.username }} · Price: ${{ p.price }}</div>
+                </div>
+                <span class="badge bg-warning text-dark">pending</span>
+              </div>
+
+              {% if p.description %}
+                <div class="mt-2 small">{{ p.description|truncatechars:180 }}</div>
+              {% endif %}
+
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <form method="post" action="{% url 'adminhub_approve' p.id %}">
+                  {% csrf_token %}
+                  <button class="btn btn-success btn-sm" type="submit">Approve</button>
+                </form>
+
+                <form method="post" action="{% url 'adminhub_reject' p.id %}" class="d-flex gap-2 flex-wrap">
+                  {% csrf_token %}
+                  <input class="form-control form-control-sm" style="min-width: 240px;" name="reason" placeholder="Rejection reason (optional)" />
+                  <button class="btn btn-danger btn-sm" type="submit">Reject</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info mh-card shadow-sm border-0">No pending products right now.</div>
+  {% endif %}
+{% endblock %}
+

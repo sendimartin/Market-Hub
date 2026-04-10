@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Seller Dashboard{% endblock %}
+
+{% block content %}
+  <div class="p-4 mb-4 rounded-4 text-white" style="background: linear-gradient(135deg, rgba(255,193,7,0.25), rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.10);">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div>
+        <h2 class="mb-1">Seller dashboard</h2>
+        <div class="mh-muted">Upload products to Market Hub and wait for admin approval.</div>
+      </div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-warning" href="{% url 'seller_product_create' %}">New product</a>
+        <a class="btn btn-outline-light" href="{% url 'seller_orders' %}">Orders{% if orders_count %} ({{ orders_count }}){% endif %}</a>
+        <a class="btn btn-outline-light" href="{% url 'seller_inquiries' %}">Messages{% if inquiries_count %} ({{ inquiries_count }}){% endif %}</a>
+      </div>
+    </div>
+  </div>
+
+  {% if products %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mh-card shadow-sm">
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Reason</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in products %}
+            <tr>
+              <td style="width: 110px;">
+                {% with img=p.images.all|first %}
+                  {% if img %}
+                    <img src="{{ img.image.url }}" class="rounded border" style="width: 90px; height: 60px; object-fit: cover;" />
+                  {% else %}
+                    <span class="text-muted small">No image</span>
+                  {% endif %}
+                {% endwith %}
+              </td>
+              <td class="fw-semibold">{{ p.name }}</td>
+              <td>${{ p.price }}</td>
+              <td>
+                {% if p.status == 'approved' %}
+                  <span class="badge bg-success">approved</span>
+                {% elif p.status == 'rejected' %}
+                  <span class="badge bg-danger">rejected</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark">pending</span>
+                {% endif %}
+              </td>
+              <td class="text-muted small">{{ p.rejection_reason|default:"" }}</td>
+              <td class="text-muted small">{{ p.created_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">You have not uploaded any products yet.</div>
+  {% endif %}
+{% endblock %}
+

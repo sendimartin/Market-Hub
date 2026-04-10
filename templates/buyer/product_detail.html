@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+  <div class="mb-3">
+    <a class="text-white" href="{% url 'home' %}">&larr; Back to products</a>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      {% with img=product.images.all|first %}
+        {% if img %}
+          <img src="{{ img.image.url }}" class="img-fluid rounded-4 border shadow-sm" style="width:100%; max-height: 420px; object-fit: cover;" />
+        {% else %}
+          <div class="mh-card rounded-4 p-5 text-center text-muted shadow-sm">No image</div>
+        {% endif %}
+      {% endwith %}
+
+      {% if product.images.all|length > 1 %}
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          {% for im in product.images.all %}
+            <img src="{{ im.image.url }}" class="rounded border" style="width: 90px; height: 70px; object-fit: cover;" />
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="mh-card rounded-4 p-4 shadow-sm border-0">
+        <h2 class="mb-1">{{ product.name }}</h2>
+        <div class="text-muted mb-3">Sold by {{ product.seller.username }}</div>
+        <div class="fs-4 fw-semibold mb-3">${{ product.price }}</div>
+      {% if product.description %}
+        <div class="mb-0">{{ product.description|linebreaksbr }}</div>
+      {% endif %}
+
+        <hr class="my-4" />
+
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary" href="{% url 'buyer_buy' product.id %}">Buy now</a>
+          {% if user.is_authenticated and user.role == 'buyer' %}
+            <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#contactSeller">
+              Contact seller
+            </button>
+          {% else %}
+            <a class="btn btn-outline-secondary" href="{% url 'buyer_login' %}">Login to contact seller</a>
+          {% endif %}
+        </div>
+
+        {% if user.is_authenticated and user.role == 'buyer' %}
+          <div class="collapse mt-3" id="contactSeller">
+            <form method="post" action="{% url 'buyer_inquiry' product.id %}">
+              {% csrf_token %}
+              <label class="form-label">Message to seller</label>
+              <textarea class="form-control mb-2" name="message" rows="3" placeholder="Ask about size, delivery, availability..."></textarea>
+              <button class="btn btn-outline-primary btn-sm" type="submit">Send message</button>
+            </form>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

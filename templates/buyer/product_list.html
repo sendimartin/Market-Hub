@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Browse Products{% endblock %}
+
+{% block content %}
+  <div class="p-4 p-md-5 mb-4 rounded-4 text-white" style="background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.10);">
+    <div class="row align-items-center g-3">
+      <div class="col-12 col-lg-8">
+        <h1 class="display-6 fw-bold mb-1">Market Hub</h1>
+        <div class="mh-muted">Discover products from multiple sellers. Only admin-approved listings appear here.</div>
+      </div>
+      <div class="col-12 col-lg-4 text-lg-end">
+        <a class="btn btn-warning" href="{% url 'seller_register' %}">Start selling</a>
+        <a class="btn btn-outline-light ms-2" href="{% url 'seller_login' %}">Seller login</a>
+      </div>
+    </div>
+  </div>
+
+  <form class="row g-2 mb-3" method="get">
+    <div class="col-12 col-md-7">
+      <input class="form-control" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search products by name..." />
+    </div>
+    <div class="col-8 col-md-3">
+      <select class="form-select" name="sort">
+        {% with s=request.GET.sort|default:'new' %}
+          <option value="new" {% if s == 'new' %}selected{% endif %}>Newest</option>
+          <option value="price_asc" {% if s == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price_desc" {% if s == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+        {% endwith %}
+      </select>
+    </div>
+    <div class="col-4 col-md-2 d-grid">
+      <button class="btn btn-primary" type="submit">Filter</button>
+    </div>
+  </form>
+
+  {% if products %}
+    <div class="row g-3">
+      {% for p in products %}
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card h-100 mh-card shadow-sm border-0">
+            {% with img=p.images.all|first %}
+              {% if img %}
+                <img src="{{ img.image.url }}" class="card-img-top" style="height: 220px; object-fit: cover;" />
+              {% endif %}
+            {% endwith %}
+            <div class="card-body">
+              <h5 class="card-title">{{ p.name }}</h5>
+              <div class="text-muted small mb-2">Sold by {{ p.seller.username }}</div>
+              <div class="fw-semibold mb-2">${{ p.price }}</div>
+              <a class="btn btn-outline-primary btn-sm" href="{% url 'product_detail' p.id %}">View</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+      <nav class="mt-4">
+        <ul class="pagination">
+          {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+          {% else %}
+            <li class="page-item disabled"><span class="page-link">Previous</span></li>
+          {% endif %}
+
+          <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+
+          {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+          {% else %}
+            <li class="page-item disabled"><span class="page-link">Next</span></li>
+          {% endif %}
+        </ul>
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="alert alert-info">No products have been approved yet.</div>
+  {% endif %}
+{% endblock %}
+

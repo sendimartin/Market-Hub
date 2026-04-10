@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}New Product{% endblock %}
+
+{% block content %}
+  <div class="mb-3">
+    <a href="{% url 'seller_dashboard' %}">&larr; Back to dashboard</a>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <h2 class="mb-3">Upload a product</h2>
+      <form method="post" enctype="multipart/form-data" class="card card-body shadow-sm border-0">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input class="form-control" type="text" name="name" value="{{ values.name|default:'' }}" required />
+          {% if errors.name %}<div class="text-danger small mt-1">{{ errors.name }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" name="description" rows="5">{{ values.description|default:'' }}</textarea>
+          {% if errors.description %}<div class="text-danger small mt-1">{{ errors.description }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Price</label>
+          <input class="form-control" type="number" step="0.01" min="0" name="price" value="{{ values.price|default:'' }}" required />
+          {% if errors.price %}<div class="text-danger small mt-1">{{ errors.price }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Product photos (at least 1 required, you can pick multiple)</label>
+          <input class="form-control" type="file" name="images" multiple required />
+          {% if errors.images %}<div class="text-danger small mt-1">{{ errors.images }}</div>{% endif %}
+        </div>
+
+        <button class="btn btn-primary" type="submit">Submit for approval</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Buy · {{ product.name }}{% endblock %}
+
+{% block content %}
+  <div class="mb-3">
+    <a class="text-white" href="{% url 'product_detail' product.id %}">&larr; Back to product</a>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card mh-card shadow-sm border-0">
+        <div class="card-body">
+          <h3 class="mb-1">Checkout</h3>
+          <div class="text-muted mb-3">{{ product.name }} · ${{ product.price }} · Seller: {{ product.seller.username }}</div>
+
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-12 col-md-4">
+                <label class="form-label">Quantity</label>
+                <input class="form-control" name="qty" type="number" min="1" value="{{ values.qty|default:'1' }}" />
+                {% if errors.qty %}<div class="text-danger small mt-1">{{ errors.qty }}</div>{% endif %}
+              </div>
+
+              <div class="col-12 col-md-8">
+                <label class="form-label">Full name</label>
+                <input class="form-control" name="name" value="{{ values.name|default:'' }}" />
+                {% if errors.name %}<div class="text-danger small mt-1">{{ errors.name }}</div>{% endif %}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Phone (optional)</label>
+                <input class="form-control" name="phone" value="{{ values.phone|default:'' }}" />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Shipping address</label>
+                <textarea class="form-control" name="address" rows="3">{{ values.address|default:'' }}</textarea>
+                {% if errors.address %}<div class="text-danger small mt-1">{{ errors.address }}</div>{% endif %}
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+              <button class="btn btn-primary" type="submit">Place order</button>
+              <a class="btn btn-outline-secondary" href="{% url 'product_detail' product.id %}">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
